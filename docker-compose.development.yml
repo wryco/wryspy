@@ -2,7 +2,7 @@ services:
   mysql:
     build:
       context: .
-      dockerfile: docker/mysql/Dockerfile
+      dockerfile: docker/development/mysql/Dockerfile
     container_name: wryspy_mysql
     restart: unless-stopped
     environment:
@@ -11,7 +11,7 @@ services:
       MYSQL_PASSWORD: ${MYSQL_PASSWORD:-wryspy_secret}
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root_secret}
     volumes:
-      - ./docker/mysql/data:/var/lib/mysql
+      - ./docker/development/mysql/data:/var/lib/mysql
     healthcheck:
       test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${MYSQL_ROOT_PASSWORD:-root_secret}"]
       interval: 5s
@@ -24,7 +24,7 @@ services:
   backend:
     build:
       context: .
-      dockerfile: docker/backend/Dockerfile
+      dockerfile: docker/development/backend/Dockerfile
     container_name: wryspy_backend
     restart: unless-stopped
     depends_on:
@@ -42,7 +42,7 @@ services:
   nginx:
     build:
       context: .
-      dockerfile: docker/nginx/Dockerfile
+      dockerfile: docker/development/nginx/Dockerfile
     container_name: wryspy_nginx
     restart: unless-stopped
     depends_on:

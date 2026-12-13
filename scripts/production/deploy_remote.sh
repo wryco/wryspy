@@ -12,6 +12,8 @@ echo "Pulling lastest refs from remote"
 cd ~/projects/wryco
 git clone https://github.com/wryco/wryspy.git
 cd wryspy
+echo "Creating default environment"
+./scripts/production/copy_env.sh
 echo "Rebuilding docker images"
 ./scripts/production/docker_build.sh
 echo "Recreating docker containers"
