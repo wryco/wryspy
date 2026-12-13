@@ -1,4 +1,4 @@
 docker/**/mysql/data/*
 !.gitkeep
 *.local
-
+__pycache__
