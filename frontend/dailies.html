@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wryco/WrySpy — Dailies (5)</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+
+<body data-mode="dailies">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="/" class="brand">WrySpy</a>
+      <nav class="nav-links">
+        <a href="/standard.html">Standard</a>
+        <a href="/daily.html">Daily</a>
+        <a href="/dailies.html" class="active">Daily(5)</a>
+        <a href="/endurance.html">Endurance</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>Daily(5)</h1>
+
+    <section class="hud">
+      <div class="hud-card"><span class="hud-label">Round Time</span><span class="hud-value" id="hud-timer">0.0s</span>
+      </div>
+      <div class="hud-card"><span class="hud-label">Dailies</span><span class="hud-value" id="hud-progress">1 / 5</span>
+      </div>
+      <div class="hud-card"><span class="hud-label">Guesses</span><span class="hud-value" id="hud-guesses">0</span>
+      </div>
+    </section>
+
+    <div id="feedback-banner" class="feedback" role="status"></div>
+
+    <section class="card tile-stage">
+      <div class="card-header" style="width:100%;">
+        <h2 class="card-title">Target tile</h2>
+      </div>
+      <div class="target-tile-wrap">
+        <img id="target-tile-img" alt="Zoomed artwork tile" />
+      </div>
+    </section>
+
+    <section id="scan-picker-section" class="card">
+      <div class="card-header">
+        <h2 class="card-title">Select a scan</h2>
+      </div>
+      <div id="scan-grid" class="scan-grid"></div>
+      <div id="scan-sentinel" class="sentinel"></div>
+    </section>
+
+    <section id="tile-picker-section" class="card hidden">
+      <div class="card-header">
+        <h2 class="card-title" id="selected-scan-title">2. Select Tile</h2>
+        <button type="button" class="btn" id="back-to-scans-btn">Back to Scans</button>
+      </div>
+      <div class="tile-picker-wrap">
+        <img id="selected-scan-img" alt="Selected scan preview" />
+        <div id="tile-overlay" class="tile-overlay"></div>
+      </div>
+      <div class="actions-row">
+        <button type="button" class="btn btn-primary" id="submit-guess-btn" disabled>Submit Guess</button>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="/js/game.js"></script>
+</body>
+
+</html>

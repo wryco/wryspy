@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="WrySpy is a daily visual puzzle game where you zoom in on real pen-plotted artwork scans and guess the piece." />
+    <title>WrySpy — Guess the Art</title>
+    <link rel="stylesheet" href="/css/styles.css" />
+    <style>
+        :root {
+            --border: #2e3646;
+            --primary-color: #6366f1;
+            --primary-hover: #4f46e5;
+            --primary-soft: rgba(99, 102, 241, 0.14);
+            --accent-glow: rgba(99, 102, 241, 0.35);
+            --bg-color: #0f1115;
+            --surface: #171b22;
+            --surface-alt: #232936;
+            --text-color: #e2e8f0;
+            --muted-text: #94a3b8;
+            --card-bg: #1e2430;
+            --max-width: 1200px;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        a:focus-visible,
+        button:focus-visible {
+            outline: 2px solid var(--primary-color);
+            outline-offset: 3px;
+        }
+
+        /* Header */
+        header.site-header {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background-color: rgba(15, 17, 21, 0.9);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .header-inner {
+            width: 100%;
+            max-width: var(--max-width);
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 2rem;
+        }
+
+        .brand {
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-decoration: none;
+            color: #fff;
+            letter-spacing: -0.02em;
+        }
+
+        /* Hero Sections */
+        .hero {
+            padding: 4.5rem 0;
+            background: linear-gradient(135deg, var(--bg-color) 0%, var(--surface) 100%);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .hero-inner {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .hero-quote {
+            margin: 0;
+            font-size: clamp(2.2rem, 5vw, 3.5rem);
+            font-weight: 700;
+            color: #fff;
+            line-height: 1.15;
+            letter-spacing: -0.02em;
+        }
+
+        .hero cite {
+            display: block;
+            margin-top: 0.5rem;
+            font-style: normal;
+            color: var(--muted-text);
+            font-size: 1.1rem;
+        }
+
+        .hero p {
+            max-width: var(--max-width);
+            margin: 2rem 0 2.5rem;
+            font-size: 1.2rem;
+            color: var(--muted-text);
+        }
+
+        .hero--right {
+            text-align: right;
+        }
+
+        .hero--right p {
+            margin-left: auto;
+            margin-right: 0;
+        }
+
+        /* Buttons & CTAs */
+        .cta-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .cta-group--center {
+            justify-content: center;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.85rem 1.6rem;
+            background-color: var(--primary-color);
+            color: #fff;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 8px;
+            transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+            border: 1px solid transparent;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px var(--accent-glow);
+        }
+
+        .btn-compact {
+            padding: 0.5rem 1.1rem;
+            font-size: 0.95rem;
+        }
+
+        .btn-large {
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 14px var(--accent-glow);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-color);
+            box-shadow: none;
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+            border-color: var(--muted-text);
+            box-shadow: none;
+        }
+
+        /* Game Modes Section */
+        .modes-section {
+            padding: 4rem 2rem;
+            max-width: var(--max-width);
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .section-label {
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.1em;
+            color: var(--primary-color);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .modes-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 2rem 1.75rem;
+            border-radius: 15px;
+            border: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.25s ease, border-color 0.25s ease;
+            position: relative;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-color);
+        }
+
+        .card.featured {
+            border-color: var(--primary-color);
+            background: linear-gradient(180deg, var(--primary-soft) 0%, var(--card-bg) 100%);
+        }
+
+        .badge {
+            position: absolute;
+            top: -12px;
+            right: 20px;
+            background: var(--primary-color);
+            color: #fff;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 0.25rem 0.75rem;
+            border-radius: 999px;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        .card h3 {
+            margin: 0 0 0.75rem;
+            color: #fff;
+            font-size: 1.35rem;
+        }
+
+        .card p {
+            color: var(--muted-text);
+            font-size: 0.95rem;
+            margin: 0 0 1.75rem;
+            flex-grow: 1;
+        }
+
+        .card .btn {
+            width: 100%;
+        }
+
+        /* Reproducibility Banner */
+        .repro-banner {
+            padding: 1.25rem 2rem;
+            text-align: center;
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            color: var(--text-color);
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        /* Plotter Workflow (Dark Theme) */
+        .plotter-workflow {
+            max-width: var(--max-width);
+            width: 100%;
+            margin: 0 auto;
+            padding: 3.5rem 1.5rem 1rem;
+            color: var(--text-color);
+        }
+
+        .workflow-kicker {
+            margin: 0 0 0.35rem;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--primary-color);
+        }
+
+        .workflow-header h2 {
+            margin: 0 0 0.75rem;
+            color: #fff;
+            font-size: clamp(1.75rem, 3.5vw, 2.4rem);
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+        }
+
+        .workflow-lead {
+            margin: 0 0 2rem;
+            font-size: 1.05rem;
+            color: var(--muted-text);
+        }
+
+        .workflow-philosophy,
+        .workflow-replication {
+            padding: 1.35rem 1.5rem;
+            border-radius: 12px;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+        }
+
+        .workflow-philosophy h3,
+        .workflow-replication h3,
+        .workflow-stages h3 {
+            margin-top: 0;
+            color: #fff;
+            font-size: 1.25rem;
+        }
+
+        .workflow-philosophy p {
+            margin-bottom: 0;
+            color: var(--muted-text);
+        }
+
+        .workflow-stages {
+            margin: 2rem 0;
+        }
+
+        .stage-list {
+            list-style: none;
+            padding: 0;
+            margin: 1rem 0 0;
+            display: grid;
+            gap: 1rem;
+        }
+
+        .stage-card {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 1rem;
+            align-items: start;
+            padding: 1.2rem 1.3rem;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: var(--card-bg);
+            transition: border-color 0.2s ease;
+        }
+
+        .stage-card:hover {
+            border-color: var(--surface-alt);
+        }
+
+        .stage-step {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 2.25rem;
+            height: 2.25rem;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            background: var(--primary-soft);
+            color: #a5b4fc;
+            border: 1px solid rgba(99, 102, 241, 0.35);
+        }
+
+        .stage-body h4 {
+            margin: 0 0 0.35rem;
+            color: #fff;
+            font-size: 1.05rem;
+        }
+
+        .stage-body p {
+            margin: 0;
+            color: var(--muted-text);
+        }
+
+        .workflow-replication {
+            margin-top: 2rem;
+        }
+
+        .workflow-replication p {
+            margin-bottom: 0;
+            color: var(--muted-text);
+        }
+
+        /* Bottom CTA */
+        .bottom-cta-section {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 1.5rem;
+        }
+
+        .bottom-cta-box {
+            padding: 2.5rem 2rem;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            text-align: center;
+        }
+
+        .bottom-cta-box h2 {
+            margin-top: 0;
+            color: #fff;
+            font-size: 1.75rem;
+        }
+
+        .bottom-cta-box p {
+            margin: 0 auto 1.75rem;
+            max-width: var(--max-width);
+            color: var(--muted-text);
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 1200px) {
+            .modes-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .modes-container {
+                grid-template-columns: 1fr;
+            }
+
+            .hero,
+            .modes-section,
+            .bottom-cta-section {
+                padding-left: 1.25rem;
+                padding-right: 1.25rem;
+            }
+
+            .btn-large {
+                width: 100%;
+            }
+        }
+
+        /* Site Footer */
+        footer.site-footer {
+            margin-top: auto;
+            padding: 2rem;
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--muted-text);
+            border-top: 1px solid var(--border);
+        }
+    </style>
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="/" class="brand">WrySpy</a>
+            <a href="/daily.html" class="btn btn-compact">Play Today's Daily</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero" aria-labelledby="hero-heading">
+            <div class="hero-inner">
+                <h1 id="hero-heading" class="hero-quote"><q>A daily game of all time.</q></h1>
+                <cite>— Many people</cite>
+
+                <p>
+                    A fast-paced visual puzzle game where you zoom in on real, pen-plotted artwork scans and guess the
+                    piece—definitely not an elaborate scheme to make you appreciate tiny ink details.
+                </p>
+
+                <div class="cta-group">
+                    <a href="/daily.html" class="btn btn-large">Play Today's Daily</a>
+                    <a href="#modes" class="btn btn-large btn-secondary">Explore Game Modes</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="modes" class="modes-section" aria-labelledby="modes-label">
+            <h2 id="modes-label" class="section-label">Choose Your Challenge</h2>
+            <div class="modes-container">
+                <article class="card featured">
+                    <span class="badge">Most Popular</span>
+                    <div>
+                        <h3>Daily</h3>
+                        <p>One curated artwork scan for everyone every day. Test your eye and see if you can solve
+                            today's
+                            piece.</p>
+                    </div>
+                    <a href="/daily.html" class="btn">Play Today's Daily</a>
+                </article>
+
+                <article class="card">
+                    <div>
+                        <h3>Daily(5)</h3>
+                        <p>A five-round gauntlet of pen-plotted art, refreshed every midnight in your local timezone.
+                        </p>
+                    </div>
+                    <a href="/dailies.html" class="btn btn-secondary">Start 5-Round Run</a>
+                </article>
+
+                <article class="card">
+                    <div>
+                        <h3>Standard</h3>
+                        <p>Jump straight into a single, randomized round pulled from the full archive of scanned plots.
+                        </p>
+                    </div>
+                    <a href="/standard.html" class="btn btn-secondary">Play Quick Round</a>
+                </article>
+
+                <article class="card">
+                    <div>
+                        <h3>Endurance</h3>
+                        <p>How long can your streak survive? Identify consecutive plots against escalating difficulty.
+                        </p>
+                    </div>
+                    <a href="/endurance.html" class="btn btn-secondary">Test Your Streak</a>
+                </article>
+            </div>
+        </section>
+
+        <section class="hero hero--right" aria-label="Maker note">
+            <div class="hero-inner">
+                <h1 class="hero-quote"><q>You make art?</q></h1>
+                <cite>— Someone</cite>
+            </div>
+        </section>
+
+        <div class="repro-banner" role="note">
+            Every plot is something you can reproduce yourself.
+        </div>
+
+        <article class="plotter-workflow" aria-labelledby="workflow-title">
+            <header class="workflow-header">
+                <p class="workflow-kicker">Distributed physical reproducibility</p>
+                <h2 id="workflow-title">From MK4S Kit to Open-Source Plotter Art</h2>
+                <p class="workflow-lead">
+                    A plot is a single physical object, yet it is also an instance of a reproducible process.
+                </p>
+            </header>
+
+            <section class="workflow-philosophy" aria-labelledby="philosophy-title">
+                <h3 id="philosophy-title">More just than one-off plots</h3>
+                <p>
+                    All plots here are designed to be reproducible. Publishing the source assets, vector files, G-code,
+                    and scans lets others inspect how the piece was made and produce their own physical copies.
+                </p>
+            </section>
+
+            <section class="workflow-stages" aria-labelledby="stages-title">
+                <h3 id="stages-title">How it all came together</h3>
+
+                <ol class="stage-list">
+                    <li class="stage-card">
+                        <span class="stage-step" aria-hidden="true">01</span>
+                        <div class="stage-body">
+                            <h4>Bought & built the <a
+                                    href="https://www.prusa3d.com/product/original-prusa-mk4s-3d-printer-kit/"
+                                    target="_blank">MK4S kit</a>
+                            </h4>
+                        </div>
+                    </li>
+
+                    <li class="stage-card">
+                        <span class="stage-step" aria-hidden="true">02</span>
+                        <div class="stage-body">
+                            <h4>Created <a href="https://www.printables.com/model/1420683-nextruder-plotters"
+                                    target="_blank">Nextruder Plotters</a>
+                            </h4>
+                            <p>
+                                The original design mounted an adapter between the Nextruder heatsink and the toolhead.
+                                Although this setup achieved a large plot area, structural flex degraded the overall
+                                print quality. Furthermore, the lack of modularity meant you needed a dedicated adapter
+                                for every type of pen.
+                            </p>
+                        </div>
+                    </li>
+
+                    <li class="stage-card">
+                        <span class="stage-step" aria-hidden="true">03</span>
+                        <div class="stage-body">
+                            <h4>Created <a
+                                    href="https://www.printables.com/model/1788386-nextruder-toolholder">Nextruder
+                                    Toolholder</a>
+                            </h4>
+                            <p>
+                                Design a modular tool-holding ecosystem around the printer, then build a
+                                dedicated pen plotter adapter that keeps markers aligned, repeatable, and
+                                easy to swap.
+                            </p>
+                        </div>
+                    </li>
+
+                    <li class="stage-card">
+                        <span class="stage-step" aria-hidden="true">04</span>
+                        <div class="stage-body">
+                            <h4>Source, create & modify the artwork</h4>
+                            <p>
+                                Begin with artwork either created from scratch or sourced, then digitally
+                                refine composition, contrast, and line structure for single-pass or
+                                layered ink drawing. Quantize, palettize, and add corners.
+                            </p>
+                        </div>
+                    </li>
+
+                    <li class="stage-card">
+                        <span class="stage-step" aria-hidden="true">05</span>
+                        <div class="stage-body">
+                            <h4>Created <a href="https://wryco.com/projects/plotter-palette-swapper/"
+                                    target="_blank">Plotter Palette Swapper</a>
+                            </h4>
+                            <p>
+                                To assist with the conversion process, I created a simple web application to put all the
+                                final operations needed prior to SVG conversion into a single interface.
+                            </p>
+                        </div>
+                    </li>
+
+                    <li class="stage-card">
+                        <span class="stage-step" aria-hidden="true">06</span>
+                        <div class="stage-body">
+                            <h4>Convert to SVG & slice into G-code</h4>
+                            <p>
+                                Translate the modified artwork into clean vector paths (SVG), then slice
+                                those paths into G-code commands that govern travel moves, pen engagement,
+                                and plotting speed.
+                            </p>
+                        </div>
+                    </li>
+
+                    <li class="stage-card">
+                        <span class="stage-step" aria-hidden="true">07</span>
+                        <div class="stage-body">
+                            <h4>Plot, scan, & publish on <a
+                                    href="https://www.printables.com/@ramity/collections/3314825">printables</a>
+                            </h4>
+                            <p>
+                                Plot the image onto physical paper, scan the finished analog result to
+                                capture real ink texture, and bundle the code, tool files, and images into
+                                a Printables repository so others can replicate it locally.
+                            </p>
+                        </div>
+                    </li>
+                </ol>
+            </section>
+
+            <section class="workflow-replication" aria-labelledby="replication-title">
+                <h3 id="replication-title">Interested in replicating some artwork locally?</h3>
+                <p>
+                    Checkout this <a href="https://wryco.com/projects/plotting-process/" target="_blank">blog post</a>
+                    for more information on the plotting process.
+                </p>
+            </section>
+        </article>
+
+        <section class="bottom-cta-section" aria-labelledby="bottom-cta-title">
+            <div class="bottom-cta-box">
+                <h2 id="bottom-cta-title" style="margin-bottom:1rem;">Ready to inspect some ink?</h2>
+                <div class="cta-group cta-group--center">
+                    <a href="/daily.html" class="btn btn-large">Play Today's Daily</a>
+                    <a href="/standard.html" class="btn btn-large btn-secondary">Try a Random Plot</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        🄯 lewis@wryco.com
+    </footer>
+</body>
+
+</html>

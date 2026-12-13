@@ -1,0 +1,13 @@
+{
+  "subregion": {
+    "x": 100,
+    "y": 100,
+    "width": 1000,
+    "height": 1000
+  },
+  "grid": {
+    "rows": 4,
+    "cols": 4
+  },
+  "dailies_count": 5
+}

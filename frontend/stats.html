@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wryco/WrySpy — Session Statistics</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="/" class="brand">WrySpy</a>
+      <nav class="nav-links">
+        <a href="/standard.html">Standard</a>
+        <a href="/daily.html">Daily</a>
+        <a href="/dailies.html">Daily(5)</a>
+        <a href="/endurance.html">Endurance</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hud" id="stats-summary"></section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title">Round Breakdown</h2>
+      </div>
+      <div id="targets-list" class="timeline"></div>
+      <div class="stats-actions">
+        <button type="button" id="share-stats-btn" class="btn">Share Stats</button>
+        <a id="play-again-link" href="/" class="btn btn-primary">Play Again</a>
+      </div>
+    </section>
+
+    <style>
+      .stats-actions {
+        display: grid;
+        margin-top: 1rem;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+      }
+
+      @media (max-width: 1200px) {
+        .stats-actions {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (max-width: 600px) {
+        .stats-actions {
+          grid-template-columns: repeat(1, 1fr);
+        }
+      }
+    </style>
+
+
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title">Guess Timeline</h2>
+      </div>
+      <div id="timeline-list" class="timeline"></div>
+    </section>
+  </main>
+
+  <script type="module" src="/js/stats.js"></script>
+</body>
+
+</html>
