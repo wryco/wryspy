@@ -74,7 +74,7 @@ async function loadMoreScans() {
 
   try {
     const data = await apiFetch(
-      `/api/scans?limit=${state.scansLimit}&offset=${state.scansOffset}`
+      `/wryspy/api/scans?limit=${state.scansLimit}&offset=${state.scansOffset}`
     );
     for (const scan of data.items) {
       const btn = document.createElement("button");
@@ -112,7 +112,7 @@ function openTilePicker(scan) {
   els.submitGuessBtn.disabled = true;
 
   els.selectedScanTitle.textContent = `Select Tile — ${scan.name}`;
-  els.selectedScanImg.src = `/api/scans/${encodeURIComponent(scan.id)}/preview`;
+  els.selectedScanImg.src = `/wryspy/api/scans/${encodeURIComponent(scan.id)}/preview`;
 
   els.tileOverlay.innerHTML = "";
   els.tileOverlay.style.gridTemplateColumns = `repeat(${state.grid.cols}, 1fr)`;
@@ -171,7 +171,7 @@ async function handleSubmitGuess() {
   updateHud();
 
   try {
-    const res = await apiFetch(`/api/sessions/${state.sessionId}/guess`, {
+    const res = await apiFetch(`/wryspy/api/sessions/${state.sessionId}/guess`, {
       method: "POST",
       body: JSON.stringify({
         scan_id: state.selectedScan.id,
@@ -226,7 +226,7 @@ async function handleSubmitGuess() {
 async function handleFinishEndurance() {
   if (!state.sessionId) return;
   try {
-    const res = await apiFetch(`/api/sessions/${state.sessionId}/finish`, {
+    const res = await apiFetch(`/wryspy/api/sessions/${state.sessionId}/finish`, {
       method: "POST",
     });
     clearInterval(state.timerHandle);
@@ -244,7 +244,7 @@ async function init() {
   }
 
   try {
-    const session = await apiFetch("/api/sessions", {
+    const session = await apiFetch("/wryspy/api/sessions", {
       method: "POST",
       body: JSON.stringify({
         mode,

@@ -12,10 +12,10 @@ const els = {
 };
 
 function modeToPage(mode) {
-  if (mode === "daily") return "/daily.html";
-  if (mode === "endurance") return "/endurance.html";
-  if (mode === "dailies") return "/dailies.html";
-  if (mode === "standard") return "/standard.html";
+  if (mode === "daily") return "/wryspy/daily.html";
+  if (mode === "endurance") return "/wryspy/endurance.html";
+  if (mode === "dailies") return "/wryspy/dailies.html";
+  if (mode === "standard") return "/wryspy/standard.html";
   console.error("Unknown mode: ", mode);
 }
 
@@ -26,7 +26,7 @@ async function init() {
   }
 
   try {
-    const data = await apiFetch(`/api/sessions/${encodeURIComponent(sessionId)}/stats`);
+    const data = await apiFetch(`/wryspy/api/sessions/${encodeURIComponent(sessionId)}/stats`);
     const s = data.session;
     els.playAgainLink.href = modeToPage(s.mode);
 

@@ -27,7 +27,7 @@ export function formatMs(ms) {
 }
 
 export async function apiFetch(path, options = {}) {
-  const res = await fetch("/wryspy" + path, {
+  const res = await fetch(path, {
     headers: { "Content-Type": "application/json", ...(options.headers || {}) },
     ...options,
   });

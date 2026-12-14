@@ -109,7 +109,7 @@ def get_scans(
         {
             "id": s["id"],
             "name": s["name"],
-            "preview_url": f"/api/scans/{s['id']}/preview",
+            "preview_url": f"/wryspy/api/scans/{s['id']}/preview",
         }
         for s in page
     ]
@@ -187,7 +187,7 @@ def create_session(req: CreateSessionRequest):
         "total_targets": total_targets,
         "completed_targets": 0,
         "started_at": started,
-        "tile_url": f"/api/sessions/{session_id}/tile?target=0&t={started}",
+        "tile_url": f"/wryspy/api/sessions/{session_id}/tile?target=0&t={started}",
         "grid": {"rows": cfg.grid.rows, "cols": cfg.grid.cols},
         "subregion": {
             "x": cfg.subregion.x,
@@ -370,7 +370,7 @@ def submit_guess(session_id: str, req: GuessRequest):
                 "completed_targets": new_completed,
                 "total_targets": 0,
                 "next_target_index": next_index,
-                "tile_url": f"/api/sessions/{session_id}/tile?target={next_index}&t={ts}",
+                "tile_url": f"/wryspy/api/sessions/{session_id}/tile?target={next_index}&t={ts}",
                 "elapsed_ms": elapsed_ms,
             }
 
@@ -394,7 +394,7 @@ def submit_guess(session_id: str, req: GuessRequest):
                 "completed_targets": new_completed,
                 "total_targets": session["total_targets"],
                 "next_target_index": next_index,
-                "tile_url": f"/api/sessions/{session_id}/tile?target={next_index}&t={ts}",
+                "tile_url": f"/wryspy/api/sessions/{session_id}/tile?target={next_index}&t={ts}",
                 "elapsed_ms": elapsed_ms,
             }
 
