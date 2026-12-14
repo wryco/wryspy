@@ -56,7 +56,7 @@ services:
     ports:
       - "${NGINX_PORT:-8080}:80"
     volumes:
-      - ./frontend:/usr/share/nginx/html:ro
+      - ./frontend:/usr/share/nginx/html/wryspy:ro
       - ./docker/development/nginx/logs:/var/log/nginx
     networks:
       - wryspy

@@ -54,7 +54,7 @@ services:
     depends_on:
       - wryspy_backend_production
     volumes:
-      - ./frontend:/usr/share/nginx/html:ro
+      - ./frontend:/usr/share/nginx/html/wryspy:ro
       - ./docker/production/nginx/logs:/var/log/nginx
     networks:
       - wryspy
