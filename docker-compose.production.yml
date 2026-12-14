@@ -32,7 +32,7 @@ services:
     container_name: wryspy_backend_production
     restart: unless-stopped
     depends_on:
-      mysql:
+      wryspy_mysql_production:
         condition: service_healthy
     env_file:
       - ./docker/production/backend/.env.local
@@ -52,7 +52,7 @@ services:
     container_name: wryspy_nginx_production
     restart: unless-stopped
     depends_on:
-      - backend
+      - wryspy_backend_production
     volumes:
       - ./frontend:/usr/share/nginx/html:ro
     networks:

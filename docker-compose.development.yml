@@ -32,7 +32,7 @@ services:
     container_name: wryspy_backend_development
     restart: unless-stopped
     depends_on:
-      mysql:
+      wryspy_mysql_development:
         condition: service_healthy
     env_file:
       - ./docker/development/backend/.env.local
@@ -52,7 +52,7 @@ services:
     container_name: wryspy_nginx_development
     restart: unless-stopped
     depends_on:
-      - backend
+      - wryspy_backend_development
     ports:
       - "${NGINX_PORT:-8080}:80"
     volumes:
