@@ -1,5 +1,5 @@
 services:
-  mysql:
+  wryspy_mysql_development:
     build:
       context: .
       dockerfile: docker/development/mysql/Dockerfile
@@ -23,7 +23,7 @@ services:
     networks:
       - wryspy
 
-  backend:
+  wryspy_backend_development:
     build:
       context: .
       dockerfile: docker/development/backend/Dockerfile
@@ -43,7 +43,7 @@ services:
     networks:
       - wryspy
 
-  nginx:
+  wryspy_nginx_development:
     build:
       context: .
       dockerfile: docker/development/nginx/Dockerfile
