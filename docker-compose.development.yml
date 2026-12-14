@@ -1,6 +1,6 @@
 services:
   wryspy_mysql_development:
-    image: wryspy_mysql_development:latest
+    image: wryspy_mysql_development
     pull_policy: build
     build:
       context: .
@@ -24,7 +24,7 @@ services:
       - wryspy
 
   wryspy_backend_development:
-    image: wryspy_backend_development:latest
+    image: wryspy_backend_development
     pull_policy: build
     build:
       context: .
@@ -44,7 +44,7 @@ services:
       - wryspy
 
   wryspy_nginx_development:
-    image: wryspy_nginx_development:latest
+    image: wryspy_nginx_development
     pull_policy: build
     build:
       context: .
