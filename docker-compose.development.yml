@@ -3,7 +3,9 @@ services:
     build:
       context: .
       dockerfile: docker/development/mysql/Dockerfile
-    container_name: wryspy_mysql
+      tags:
+        - wryspy_mysql_development:latest
+    container_name: wryspy_mysql_development
     restart: unless-stopped
     environment:
       MYSQL_DATABASE: ${MYSQL_DATABASE:-wryspy}
@@ -25,7 +27,9 @@ services:
     build:
       context: .
       dockerfile: docker/development/backend/Dockerfile
-    container_name: wryspy_backend
+      tags:
+        - wryspy_backend_development:latest
+    container_name: wryspy_backend_development
     restart: unless-stopped
     depends_on:
       mysql:
@@ -43,7 +47,9 @@ services:
     build:
       context: .
       dockerfile: docker/development/nginx/Dockerfile
-    container_name: wryspy_nginx
+      tags:
+        - wryspy_nginx_development:latest
+    container_name: wryspy_nginx_development
     restart: unless-stopped
     depends_on:
       - backend

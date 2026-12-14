@@ -1,0 +1,3 @@
+docker/development/mysql/data/
+docker/production/mysql/data/
+scans/

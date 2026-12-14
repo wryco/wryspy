@@ -3,6 +3,8 @@ services:
     build:
       context: .
       dockerfile: docker/production/mysql/Dockerfile
+      tags:
+        - wryspy_mysql_production:latest
     container_name: wryspy_mysql_production
     restart: unless-stopped
     environment:
@@ -25,6 +27,8 @@ services:
     build:
       context: .
       dockerfile: docker/production/backend/Dockerfile
+      tags:
+        - wryspy_backend_production:latest
     container_name: wryspy_backend_production
     restart: unless-stopped
     depends_on:
@@ -43,6 +47,8 @@ services:
     build:
       context: .
       dockerfile: docker/production/nginx/Dockerfile
+      tags:
+        - wryspy_nginx_production:latest
     container_name: wryspy_nginx_production
     restart: unless-stopped
     depends_on:
