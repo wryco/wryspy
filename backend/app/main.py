@@ -413,7 +413,7 @@ def submit_guess(session_id: str, req: GuessRequest):
             "session_completed": True,
             "completed_targets": new_completed,
             "total_targets": session["total_targets"],
-            "stats_url": f"/stats.html?session_id={session_id}",
+            "stats_url": f"/wryspy/stats.html?session_id={session_id}",
             "elapsed_ms": elapsed_ms,
         }
 
@@ -442,7 +442,7 @@ def finish_session(session_id: str):
     return {
         "session_id": session_id,
         "status": "completed",
-        "stats_url": f"/stats.html?session_id={session_id}",
+        "stats_url": f"/wryspy/stats.html?session_id={session_id}",
     }
 
 
