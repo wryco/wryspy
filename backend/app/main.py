@@ -72,12 +72,12 @@ def pick_targets(
     return targets
 
 
-@app.get("/api/health")
+@app.get("/wryspy/api/health")
 def health():
     return {"status": "ok"}
 
 
-@app.get("/api/config")
+@app.get("/wryspy/api/config")
 def get_config():
     scans = list_scans(cfg.scans_dir)
     return {
@@ -97,7 +97,7 @@ def get_config():
     }
 
 
-@app.get("/api/scans")
+@app.get("/wryspy/api/scans")
 def get_scans(
     limit: int = Query(default=20, ge=1, le=200),
     offset: int = Query(default=0, ge=0),
@@ -122,7 +122,7 @@ def get_scans(
     }
 
 
-@app.get("/api/scans/{scan_id}/preview")
+@app.get("/wryspy/api/scans/{scan_id}/preview")
 def get_scan_preview(scan_id: str, max_dim: int = Query(default=480, ge=64, le=1600)):
     try:
         path = resolve_scan_path(cfg.scans_dir, scan_id)
@@ -139,7 +139,7 @@ def get_scan_preview(scan_id: str, max_dim: int = Query(default=480, ge=64, le=1
     )
 
 
-@app.post("/api/sessions")
+@app.post("/wryspy/api/sessions")
 def create_session(req: CreateSessionRequest):
     scans = list_scans(cfg.scans_dir)
     if not scans:
@@ -198,7 +198,7 @@ def create_session(req: CreateSessionRequest):
     }
 
 
-@app.get("/api/sessions/{session_id}/tile")
+@app.get("/wryspy/api/sessions/{session_id}/tile")
 def get_session_tile(session_id: str, target: int = Query(default=0, ge=0)):
     with get_db() as conn:
         cur = conn.cursor(dictionary=True)
@@ -231,7 +231,7 @@ def get_session_tile(session_id: str, target: int = Query(default=0, ge=0)):
     )
 
 
-@app.post("/api/sessions/{session_id}/guess")
+@app.post("/wryspy/api/sessions/{session_id}/guess")
 def submit_guess(session_id: str, req: GuessRequest):
     if req.row < 0 or req.row >= cfg.grid.rows or req.col < 0 or req.col >= cfg.grid.cols:
         raise HTTPException(status_code=400, detail="Tile coordinates out of bounds")
@@ -413,12 +413,12 @@ def submit_guess(session_id: str, req: GuessRequest):
             "session_completed": True,
             "completed_targets": new_completed,
             "total_targets": session["total_targets"],
-            "stats_url": f"/wryspy/stats.html?session_id={session_id}",
+            "stats_url": f"/wryspy/stats?session_id={session_id}",
             "elapsed_ms": elapsed_ms,
         }
 
 
-@app.post("/api/sessions/{session_id}/finish")
+@app.post("/wryspy/api/sessions/{session_id}/finish")
 def finish_session(session_id: str):
     ts = now_ms()
     with get_db() as conn:
@@ -442,11 +442,11 @@ def finish_session(session_id: str):
     return {
         "session_id": session_id,
         "status": "completed",
-        "stats_url": f"/wryspy/stats.html?session_id={session_id}",
+        "stats_url": f"/wryspy/stats?session_id={session_id}",
     }
 
 
-@app.get("/api/sessions/{session_id}/stats")
+@app.get("/wryspy/api/sessions/{session_id}/stats")
 def get_session_stats(session_id: str):
     with get_db() as conn:
         cur = conn.cursor(dictionary=True)
