@@ -12,10 +12,10 @@ const els = {
 };
 
 function modeToPage(mode) {
-  if (mode === "daily") return "/wryspy/daily.html";
-  if (mode === "endurance") return "/wryspy/endurance.html";
-  if (mode === "dailies") return "/wryspy/dailies.html";
-  if (mode === "standard") return "/wryspy/standard.html";
+  if (mode === "daily") return "/wryspy/daily";
+  if (mode === "endurance") return "/wryspy/endurance";
+  if (mode === "dailies") return "/wryspy/dailies";
+  if (mode === "standard") return "/wryspy/standard";
   console.error("Unknown mode: ", mode);
 }
 
