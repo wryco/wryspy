@@ -57,7 +57,7 @@ def load_config() -> AppConfig:
         scans_dir=Path(os.getenv("SCANS_DIR", "/app/scans")).resolve(),
         subregion=subregion,
         grid=grid,
-        dailies_count=max(1, int(os.getenv("DAILIES_COUNT", file_data.get("dailies_count", 5)))),
+        dailies_count=max(1, int(os.getenv("DAILIES_COUNT", file_data.get("dailies_count", 7)))),
         mysql_host=os.getenv("MYSQL_HOST", "mysql"),
         mysql_port=int(os.getenv("MYSQL_PORT", "3306")),
         mysql_database=os.getenv("MYSQL_DATABASE", "wryspy"),
