@@ -7,15 +7,12 @@ services:
       dockerfile: docker/production/mysql/Dockerfile
     container_name: wryspy_mysql_production
     restart: unless-stopped
-    environment:
-      MYSQL_DATABASE: ${MYSQL_DATABASE:-wryspy}
-      MYSQL_USER: ${MYSQL_USER:-wryspy}
-      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-wryspy_secret}
-      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root_secret}
+    env_file:
+      - ./docker/production/mysql/.env.local
     volumes:
       - ./docker/production/mysql/data:/var/lib/mysql
     healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${MYSQL_ROOT_PASSWORD:-root_secret}"]
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "$MYSQL_USER", "-p$MYSQL_PASSWORD"]
       interval: 5s
       timeout: 5s
       retries: 10
