@@ -27,7 +27,7 @@ const state = {
   totalTargets: 1,
   completedTargets: 0,
   guessCount: 0,
-  roundStartMs: Date.now(),
+  roundStartMs: null,
   timerHandle: null,
   scansOffset: 0,
   scansLimit: 200,
@@ -50,7 +50,7 @@ function clearFeedback() {
 }
 
 function updateHud() {
-  const elapsed = Date.now() - state.roundStartMs;
+  const elapsed = state.roundStartMs === null ? 0 : Date.now() - state.roundStartMs;
   els.timer.textContent = formatMs(elapsed);
   if (mode === "endurance") {
     els.progress.textContent = `${state.completedTargets} solved`;
@@ -62,9 +62,37 @@ function updateHud() {
   els.guesses.textContent = String(state.guessCount);
 }
 
+function stopTimer() {
+  if (state.timerHandle) {
+    clearInterval(state.timerHandle);
+    state.timerHandle = null;
+  }
+}
+
 function startTimer() {
-  if (state.timerHandle) clearInterval(state.timerHandle);
+  stopTimer();
   state.timerHandle = setInterval(updateHud, 100);
+}
+
+function loadTargetTile(url) {
+  return new Promise((resolve, reject) => {
+    const cleanup = () => {
+      els.tileImg.removeEventListener("load", onLoad);
+      els.tileImg.removeEventListener("error", onError);
+    };
+    const onLoad = () => {
+      cleanup();
+      resolve();
+    };
+    const onError = () => {
+      cleanup();
+      reject(new Error("Failed to load target tile image."));
+    };
+
+    els.tileImg.addEventListener("load", onLoad);
+    els.tileImg.addEventListener("error", onError);
+    els.tileImg.src = url;
+  });
 }
 
 async function loadMoreScans() {
@@ -103,8 +131,6 @@ async function loadMoreScans() {
     state.scansLoading = false;
   }
 }
-
-
 
 function openTilePicker(scan) {
   state.selectedScan = scan;
@@ -177,7 +203,7 @@ async function handleSubmitGuess() {
         scan_id: state.selectedScan.id,
         row: state.selectedTile.row,
         col: state.selectedTile.col,
-        client_elapsed_ms: Date.now() - state.roundStartMs,
+        client_elapsed_ms: state.roundStartMs === null ? 0 : Date.now() - state.roundStartMs,
       }),
     });
 
@@ -202,18 +228,26 @@ async function handleSubmitGuess() {
     if (res.outcome === "correct") {
       state.completedTargets = res.completed_targets;
       if (res.session_completed) {
-        clearInterval(state.timerHandle);
+        stopTimer();
         window.location.href = res.stats_url;
         return;
       }
 
       // Advance to next target (Endurance or Dailies)
       state.targetIndex = res.next_target_index;
-      if (mode === "dailies") {
-        state.roundStartMs = Date.now();
-      }
-      els.tileImg.src = res.tile_url;
       resetRoundStateForNextTarget();
+
+      if (mode === "dailies") {
+        stopTimer();
+        state.roundStartMs = null;
+        updateHud();
+        await loadTargetTile(res.tile_url);
+        state.roundStartMs = Date.now();
+        startTimer();
+      } else {
+        await loadTargetTile(res.tile_url);
+      }
+
       showFeedback("success", "Correct! Next tile loaded.");
       updateHud();
     }
@@ -229,7 +263,7 @@ async function handleFinishEndurance() {
     const res = await apiFetch(`/wryspy/api/sessions/${state.sessionId}/finish`, {
       method: "POST",
     });
-    clearInterval(state.timerHandle);
+    stopTimer();
     window.location.href = res.stats_url;
   } catch (err) {
     showFeedback("error", err.message);
@@ -256,12 +290,15 @@ async function init() {
     state.grid = session.grid;
     state.totalTargets = session.total_targets;
     state.targetIndex = session.target_index;
-    state.roundStartMs = Date.now();
-    els.tileImg.src = session.tile_url;
+    state.roundStartMs = null;
 
     updateHud();
-    startTimer();
     loadMoreScans();
+
+    await loadTargetTile(session.tile_url);
+    state.roundStartMs = Date.now();
+    updateHud();
+    startTimer();
   } catch (err) {
     showFeedback("error", `Failed to start game: ${err.message}`);
   }
